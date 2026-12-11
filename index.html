@@ -709,6 +709,7 @@ table.ptab td{word-break:break-word}
 .pdl .it .hl{color:#86d98b;font-weight:700}
 .kpi>div:last-child{min-width:0;overflow:hidden}.kpi b{display:block;overflow:hidden;text-overflow:ellipsis}
 .clg table.ptab td{min-width:130px}.clg table.ptab td:nth-child(2){min-width:64px}.clg table.ptab{min-width:980px}
+.rule.cap{color:#fff;border-color:#b3261e;background:#b3261e}
 
 /* =====================================================================
    v1.3 主題：卷宗（米白紙色＋炭黑頂列＋朱紅印章＋深青）
@@ -919,6 +920,7 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
 .chipset button.pri,.pbar button.pri{background:var(--seal)!important;border-color:var(--seal)!important;color:#fff!important}
 .kpi .ic{display:none!important}.kpi{gap:0!important;padding:8px 10px!important}
 .kpi b{font-size:18px!important}
+.rule.cap{color:#fff!important;background:#b3261e!important;border-color:#b3261e!important}
 
 </style>
 </head>
@@ -993,15 +995,20 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
   <div class="sec">
     <div class="h"><span class="ic c-teal"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.9-3 3-4.5 5.5-4.5s4.6 1.5 5.5 4.5"/><rect x="14" y="9" width="7" height="9" rx="1"/><path d="M16 12h3M16 15h3"/></svg></span>薪資對象兼任董監事<button class="hq" data-help="h-salary" title="說明">?</button></div>
     <label class="tg">自動比對公司登記董監事<input type="checkbox" id="mAuto" checked></label>
-    <label class="f">比對縣市（預設為選區縣市）</label>
-    <div class="ovr"><input type="text" id="mCty" placeholder="例：臺北市（空白＝自動）"><button id="mCtyGo" title="以此縣市重新比對">重比對</button></div>
+    <label class="f">優先確認縣市（預設：選區縣市；立委另加臺北市）</label>
+    <div class="ovr"><input type="text" id="mCty" placeholder="空白＝自動；多個用頓號分隔"><button id="mCtyGo" title="以此縣市重新比對">重比對</button></div>
     <div class="zonehint" id="zoneHint"></div>
     <div class="grid3" style="margin-top:6px">
       <div><label class="f" for="mCap">同縣市每人加入</label><select id="mCap"><option value="5">5 家</option><option value="10" selected>10 家</option><option value="20">20 家</option><option value="999">不限</option></select></div>
       <div><label class="f" for="mPages">每人查地址</label><select id="mPages"><option value="3">30 家</option><option value="6" selected>60 家</option><option value="12">120 家</option></select></div>
       <div><label class="f" for="mSkip">略過常見姓名</label><select id="mSkip"><option value="60">60 家</option><option value="150" selected>150 家</option><option value="99999">不略過</option></select></div>
     </div>
-    <p class="note">同名者依公司登記所在縣市分流：與選區<b style="color:var(--gold2)">同縣市</b>者優先列入圖面；<b style="color:#f5d77a">他縣市</b>同名者收在「待核對」疊卡，點開逐筆確認後才加入。同名不等於同一人。</p>
+    <label class="tg" style="margin-top:6px">查兼任企業的同址企業<input type="checkbox" id="mSA" checked></label>
+    <div class="grid3">
+      <div><label class="f" for="mSAp">同址檢索</label><select id="mSAp"><option value="1">10 家</option><option value="3" selected>30 家</option><option value="6">60 家</option></select></div>
+      <div><label class="f" for="mSAcap">圖上同址上限</label><select id="mSAcap"><option value="10">每址 10 家</option><option value="20" selected>每址 20 家</option><option value="50">每址 50 家</option></select></div>
+    </div>
+    <p class="note">同名者依公司登記所在縣市分流：位於<b>優先確認縣市</b>者自動列入圖面並標「優先」，再查同一地址（含樓層）的其他企業一併列入；他縣市同名者收在「待核對」疊卡，點開逐筆確認後才加入。同名不等於同一人，同址不等於同一集團。</p>
   </div>
 
   <div class="sec">
@@ -1009,9 +1016,13 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
     <label class="tg">集中捐獻比對<input type="checkbox" id="cOn" checked></label>
     <label class="tg" title="預設只有「企業與其董監事」「關係企業」的捐獻線標紅；打開後所有態樣的捐獻線都標紅">所有態樣的捐獻線都標紅<input type="checkbox" id="clEdge"></label>
     <div class="grid3">
-      <div><label class="f" for="cWin">期間</label><select id="cWin"><option value="0">同一天</option><option value="3">3 天內</option><option value="7" selected>7 天內</option><option value="14">14 天內</option><option value="30">30 天內</option></select></div>
+      <div><label class="f" for="cWin">期間</label><select id="cWin"><option value="0">同一天</option><option value="3" selected>3 天內</option><option value="7">7 天內</option><option value="14">14 天內</option><option value="30">30 天內</option></select></div>
       <div><label class="f" for="cMin">人數 ≥</label><select id="cMin"><option>2</option><option selected>3</option><option>5</option><option>8</option></select></div>
       <div><label class="f" for="cAmt">金額 ≥</label><select id="cAmt"><option value="0">不限</option><option value="5000" selected>5 千</option><option value="10000">1 萬</option><option value="30000">3 萬</option></select></div>
+    </div>
+    <div class="grid3" style="margin-top:6px">
+      <div><label class="f" for="cCapR">上限群聚：金額 ≥</label><select id="cCapR" title="個人上限 10 萬元、企業上限 100 萬元，依同一比例套用"><option value="1">上限（個人 10 萬／企業 100 萬）</option><option value="0.9">90%（9 萬／90 萬）</option><option value="0.8" selected>80%（8 萬／80 萬）</option><option value="0.5">50%（5 萬／50 萬）</option></select></div>
+      <div class="w2" style="grid-column:span 2;align-self:end"><label class="tg" style="margin:0">自動追查企業集團<input type="checkbox" id="cAutoTr" checked></label></div>
     </div>
     <div class="grid3" style="margin-top:6px">
       <div><label class="f" for="cSim">類似捐款：前後</label><select id="cSim"><option value="1">1 天</option><option value="3" selected>3 天</option><option value="7">7 天</option><option value="14">14 天</option></select></div>
@@ -1019,21 +1030,25 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
       <div><label class="f" for="cAddr">追查查地址</label><select id="cAddr"><option value="1" selected>查（較準）</option><option value="">不查（較快）</option></select></div>
     </div>
     <div class="chk2" id="cRules">
-      <label><input type="checkbox" value="own" checked><span class="rule own">企業與其董監事</span> 公司與其董監事個人都捐</label>
-      <label><input type="checkbox" value="grp" checked><span class="rule grp">關係企業</span> 同集團多家公司捐</label>
-      <label><input type="checkbox" value="amt" checked><span class="rule amt">同額同期</span> 多人同金額、同期間</label>
-      <label><input type="checkbox" value="dist" checked><span class="rule dist">同區同期同額</span> 同行政區、同金額</label>
-      <label><input type="checkbox" value="fam" checked><span class="rule fam">同姓同區同期</span> 可能為家族</label>
+      <label><input type="checkbox" value="cap" checked><span class="rule cap">上限群聚</span> 幾天內多人或多家企業捐相同的上限或接近上限金額</label>
+      <div style="font-size:11px;color:var(--mute);margin:6px 0 0">其他態樣（選用）</div>
+      <label><input type="checkbox" value="own"><span class="rule own">企業與其董監事</span> 公司與其董監事個人都捐</label>
+      <label><input type="checkbox" value="grp"><span class="rule grp">關係企業</span> 同集團多家公司捐</label>
+      <label><input type="checkbox" value="amt"><span class="rule amt">同額同期</span> 多人同金額、同期間（不限金額）</label>
+      <label><input type="checkbox" value="dist"><span class="rule dist">同區同期同額</span> 同行政區、同金額</label>
+      <label><input type="checkbox" value="fam"><span class="rule fam">同姓同區同期</span> 可能為家族</label>
       <label><input type="checkbox" value="cash"><span class="rule cash">現金同日</span> 同日多筆現金捐贈</label>
     </div>
   </div>
 
   <div class="sec">
     <div class="h"><span class="ic c-gold"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 3H8z"/><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 12h6M9 16h4"/></svg></span>政府採購<button class="hq" data-help="h-pcc" title="說明">?</button></div>
-    <label class="tg">自動查詢圖上公司的採購案件<input type="checkbox" id="autoPcc" checked></label>
+    <label class="tg">自動查詢採購案件<input type="checkbox" id="autoPcc" checked></label>
+    <label class="f" for="pccScope">查詢範圍</label>
+    <select id="pccScope"><option value="pri" selected>優先確認企業（薪資兼任＋同址）</option><option value="priDon">優先確認企業＋捐贈企業</option><option value="all">圖上全部公司</option></select>
     <label class="f" for="pccMax">每家公司最多讀取採購公告</label>
     <select id="pccMax"><option value="100">100 筆</option><option value="300" selected>300 筆</option><option value="1000">1,000 筆</option></select>
-    <p class="note">機關依名稱歸為「選區縣市機關」「中央機關」「其他縣市機關」，並比較捐獻企業首次捐款前後的得標情形。</p>
+    <p class="note">機關依名稱歸為「優先縣市機關」「中央機關」「其他縣市機關」，並比較捐獻企業首次捐款前後的得標情形。</p>
   </div>
 
   <div class="sec">
@@ -1056,7 +1071,7 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
       <div class="srcbox"><b><span class="dot idle" id="dG0v2"></span>公司所在縣市</b><small>董監事 CSV 沒有地址欄位，縣市改以 g0v 台灣公司資料 API 即時查詢；查過的會暫存在本機瀏覽器。可另設商工 API 代理。</small>
         <label class="f" for="proxy">商工 API 代理網址（選填，含 {url}）</label>
         <input type="text" id="proxy" placeholder="https://xxx.workers.dev/?url={url}">
-        <div style="display:flex;gap:6px;margin-top:8px"><button id="clrCache">清除縣市暫存</button><small id="cacheInfo" style="color:var(--mute);font-size:12px;align-self:center"></small></div>
+        <div style="display:flex;gap:6px;margin-top:8px"><button id="clrCache">清除本機暫存</button><small id="cacheInfo" style="color:var(--mute);font-size:12px;align-self:center"></small></div>
       </div>
     </details>
   </div>
@@ -1081,6 +1096,7 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
       <div><span class="sw" style="border-color:#e11d48;background:#fff1f2"></span>集中捐獻群（集團追查）</div>
       <div><span class="sw" style="border-color:#db2777;background:#fdf2f8"></span>推估企業集團</div>
       <div><span class="ln" style="border-color:#f5b942;border-top-style:dashed;border-top-width:2px"></span>前後幾天類似捐款（待查證）</div>
+      <div><span class="ln" style="border-color:#0f6b5f;border-top-style:dashed;border-top-width:2px"></span>同址企業</div>
       <div><span class="sw" style="border-color:#64748b;box-shadow:3px -3px 0 -1px #0a1530,3px -3px 0 0 #94a3b8"></span>堆疊（點一下展開）</div>
     </div>
     <p class="note">董監事資料沒有身分證字號，薪資對象、捐贈者與董監事都是以姓名比對；圖上任何關聯都只是篩選線索，須另行查證。</p>
@@ -1177,7 +1193,7 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
   <div class="legalbar"><b>使用前提醒</b><span>本平台串連公開資料，只是篩選線索，不代表任何人違法；同名不等於同一人，所有關聯都須到原始來源逐筆確認。</span><a data-help="h-legal">完整聲明</a></div>
   <div class="status">
     <span class="fv" id="footVer"></span><span id="clock"></span><span>網路請求 <b class="num" id="nApi">0</b> 次</span><span>最後查詢 <b id="lastQ">—</b></span><span id="srcLine" class="fsrc"></span>
-    <span id="mtProg" style="color:#4fd1c5"></span><span id="pccProg" style="color:#f5c842"></span><span id="prog"></span>
+    <span id="dirProg" style="color:#b3261e"></span><span id="mtProg" style="color:#4fd1c5"></span><span id="pccProg" style="color:#f5c842"></span><span id="prog"></span>
   </div>
 </section>
 
@@ -1235,12 +1251,14 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
 <section id="h-scope" data-t="圖面範圍"><h3>圖面範圍</h3><p>捐贈者依累計金額排序，只畫前 N 名；其餘收在「其餘捐贈者」卡片，點一下可在「收入」分頁看全部。支出企業以「占總支出比例」設門檻；薪資對象不套用門檻，全部列出（圖面過多時可設上限，分頁仍列全部）。</p></section>
 <section id="h-salary" data-t="薪資對象兼任董監事"><h3>薪資對象兼任董監事</h3>
 <ol><li>從支出明細找出「人事費用支出」的個人對象。</li>
+<li><b>優先確認縣市</b>：民代選區所在縣市；立法委員另加臺北市。可在左側自行填寫，多個縣市以頓號分隔。</li>
 <li>以姓名比對內建的全國董監事資料，找出同名者擔任董監事的公司。</li>
 <li>向 g0v 公司資料查這些公司的登記地址，取得所在縣市。</li>
-<li><b>與選區同縣市</b>的公司優先畫上圖（每人上限可調）；<b>他縣市</b>或查不到縣市的同名者，收在金色虛線的「待核對」疊卡，點開後逐筆勾選確認是同一人，才會加入圖面。</li></ol>
+<li>位於<b>優先確認縣市</b>的公司優先畫上圖並標「優先」（每人上限可調），再以 g0v 地址檢索查出<b>同一地址（含樓層）的其他企業</b>一併列入，以綠色虛線「同址」連結；<b>他縣市</b>或查不到縣市的同名者，收在金色虛線的「待核對」疊卡，點開後逐筆勾選確認是同一人，才會加入圖面。</li></ol>
 <p>選區縣市取自申報檔所在資料夾（例如「113年立法委員選舉/臺北市」）；原住民立委等全國性選區沒有縣市，會改用該薪資對象申報地址的縣市，也可以在左側手動填寫比對縣市。</p></section>
 <section id="h-cluster" data-t="集中捐獻"><h3>集中捐獻</h3>
 <table><tr><th>態樣</th><th>認定方式</th></tr>
+<tr><td><span class="rule cap">上限群聚</span>（預設）</td><td>設定天數內（預設 3 天），3 人（家）以上捐了<b>完全相同</b>的金額，且金額達上限或接近上限：個人對同一擬參選人每年上限 10 萬元（預設 ≥ 8 萬元）、營利事業對同一擬參選人每年上限 100 萬元（預設 ≥ 80 萬元），個人與企業分開計算（政治獻金法第 18 條）。系統會自動對這些捐贈者做「集團追查」：個人群聚以姓名比對全國董監事，推估可能所屬的企業集團；企業群聚則直接由捐贈企業的董監事、代表法人推估集團。</td></tr>
 <tr><td><span class="rule own">企業與其董監事</span></td><td>捐贈企業的董監事（依內建董監事資料）也以個人名義捐贈。可能用來突破單一捐贈上限。</td></tr>
 <tr><td><span class="rule grp">關係企業</span></td><td>兩家以上捐贈企業有共同董監事（少見姓名）或同一法人股東指派。</td></tr>
 <tr><td><span class="rule amt">同額同期</span></td><td>設定期間內，達人數門檻的捐贈者捐了完全相同的金額。</td></tr>
@@ -1255,7 +1273,7 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
 <li>切換到「集團追查」可看到所有集中捐獻牽涉的企業集團彙總；按「畫到圖上」會畫出：紅卡＝集中捐獻群、粉紅卡＝推估集團、虛線＝類似捐款待查證。</li></ol>
 <p><b>資料限制</b>：資料來源沒有員工或勞保投保資料，系統無法判斷待查證者「是否為該集團員工」，只能列出供進一步調查。集團為推估，不是官方的關係企業認定。</p>
 <p>另列集中度指標：前 10 大捐贈者占比、企業捐獻占比、單日收入最高的日期。<b>集中捐獻只是態樣線索</b>，家族、同事合法捐贈也會符合。</p></section>
-<section id="h-pcc" data-t="政府採購"><h3>政府採購</h3><p>圖上的公司（捐贈企業、支出企業、兼任企業）以統一編號查詢 g0v 採購資料。機關依名稱歸類為選區縣市機關、中央機關或其他縣市機關（未對照官方機關代碼）。「捐款前後」比較以該企業對本帳戶的首次捐款日為基準。總決標金額為標案整體金額，多家共同得標時並非單一廠商分得金額。</p></section>
+<section id="h-pcc" data-t="政府採購"><h3>政府採購</h3><p><b>查詢範圍預設為「優先確認企業」</b>：薪資對象在優先確認縣市兼任董監事的企業，以及這些企業的同址企業（卡片標「優先」「同址」）。要比較捐贈企業捐款前後的得標情形，請改為「優先確認企業＋捐贈企業」。採購分頁預設只列優先確認企業的案件。</p><p>圖上的公司（捐贈企業、支出企業、兼任企業）以統一編號查詢 g0v 採購資料。機關依名稱歸類為優先縣市機關、中央機關或其他縣市機關（未對照官方機關代碼）。「捐款前後」比較以該企業對本帳戶的首次捐款日為基準。總決標金額為標案整體金額，多家共同得標時並非單一廠商分得金額。</p></section>
 <section id="h-group" data-t="集團認定"><h3>集團認定</h3><p>對圖上的公司，以內建董監事資料判斷：共同董監事（只採計全國出現家數少的姓名）、同一法人股東指派（所代表法人相同）、法人董監事（某公司的所代表法人即圖上另一家公司）。符合者以色框圈起，色框只是篩選線索。</p></section>
 <section id="h-data" data-t="資料與限制"><h3>資料與限制</h3><table>
 <tr><th>資料</th><th>說明與限制</th></tr>
@@ -1294,7 +1312,7 @@ table.ptab td .lnk,.lnk{color:var(--jade2)!important}
 /* =====================================================================
    民意代表政治獻金關聯平台
    ===================================================================== */
-const VERSION='1.3.0',BUILD='2026-12-11';
+const VERSION='1.6.0',BUILD='2026-12-11';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('mx.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mx.'+k,JSON.stringify(v))}catch(e){}}};
@@ -1328,14 +1346,28 @@ const distOf=addr=>{const s=String(addr||'').replace(/\s/g,'').replace(/台/g,'�
    內建資料一：全國董監事（115/12/03）
    --------------------------------------------------------------------- */
 const DIR={ready:false,titles:[],names:[],reps:[],coBan:null,coName:[],coStart:null,rTitle:null,rName:null,rRep:null,rCo:null,nOff:null,nRows:null,nameIdx:null,nCo:null,info:''};
+/* 本機暫存（IndexedDB）：公司登記資料只在第一次下載 */
+const DIR_KEY='directors-1151203-v2';
+function idbOpen(){return new Promise((ok,no)=>{if(!window.indexedDB)return no(new Error('no idb'));const q=indexedDB.open('repdon-cache',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function idbGet(k){try{const db=await idbOpen();return await new Promise(ok=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbPut(k,v){try{const db=await idbOpen();await new Promise((ok,no)=>{const t=db.transaction('f','readwrite');const s=t.objectStore('f');s.clear();s.put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)});return true}catch(e){return false}}
+async function idbClear(){try{const db=await idbOpen();await new Promise(ok=>{const t=db.transaction('f','readwrite');t.objectStore('f').clear();t.oncomplete=ok;t.onerror=ok})}catch(e){}}
 async function loadDir(step){
   const el=document.getElementById('dirPayload');let u8;
   if(el){step(5,'解碼內建資料…');await sleep(30);const b64=el.textContent.replace(/\s/g,'');el.textContent='';
     const bin=atob(b64);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i)}
-  else{const N=window.__DIRPARTS__||1,parts=[];let tot=0;const fn=i=>N===1?'directors.dat':`dir${i}.dat`;
-    for(let i=1;i<=N;i++){step(2+i*3,`下載公司登記資料${N>1?` ${i}/${N}`:'（約 19MB）'}…`);let r;try{r=await fetch(fn(i))}catch(e){throw new Error('無法讀取資料檔（請以網址開啟，不要直接雙擊；離線請用單一檔案版）')}
-      if(!r.ok)throw new Error(`找不到 ${fn(i)}，請確認它和 index.html 放在同一層`);const b=new Uint8Array(await r.arrayBuffer());parts.push(b);tot+=b.length}
-    u8=new Uint8Array(tot);let o=0;parts.forEach(b=>{u8.set(b,o);o+=b.length})}
+  else{const cached=await idbGet(DIR_KEY);
+    if(cached&&cached.byteLength>1e6){step(18,'讀取本機暫存的公司登記資料…');u8=new Uint8Array(cached);DIR.fromCache=true}
+    else{const N=window.__DIRPARTS__||1,parts=[];let tot=0;const fn=i=>N===1?'directors.dat':`dir${i}.dat`;
+      for(let i=1;i<=N;i++){let r;try{r=await fetch(fn(i))}catch(e){throw new Error('無法讀取資料檔（請以網址開啟，不要直接雙擊；離線請用單一檔案版）')}
+        if(!r.ok)throw new Error(`找不到 ${fn(i)}，請確認它和 index.html 放在同一層`);
+        const len=+r.headers.get('content-length')||0;let b;
+        if(r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0,last=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;
+            if(Date.now()-last>150){last=Date.now();step(2+(len?got/len*16:Math.min(16,got/18e6*16)),`首次下載公司登記資料 ${(got/1048576).toFixed(1)}${len?' / '+(len/1048576).toFixed(1):''} MB（下載後會存在本機，下次免下載）`)}}
+          b=new Uint8Array(got);let o=0;ch.forEach(c=>{b.set(c,o);o+=c.length})}
+        else b=new Uint8Array(await r.arrayBuffer());parts.push(b);tot+=b.length}
+      u8=new Uint8Array(tot);let o=0;parts.forEach(b=>{u8.set(b,o);o+=b.length});
+      idbPut(DIR_KEY,u8.buffer.slice(0)).then(ok=>{DIR.cached=ok}).catch(()=>{})}}
   if(typeof DecompressionStream!=='function')throw new Error('此瀏覽器不支援解壓縮，請改用新版 Chrome 或 Edge');
   step(20,'解壓縮…');await sleep(30);
   const txt=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
@@ -1348,7 +1380,7 @@ async function loadDir(step){
   const cap=1600000;let rT=new Uint8Array(cap),rN=new Int32Array(cap),rR=new Int32Array(cap),rC=new Int32Array(cap);
   let r=0,ban=0,ci=0,pos=0;const L=body.length;
   while(pos<L&&ci<nCo){let e=body.indexOf('\n',pos);if(e<0)e=L;const line=body.slice(pos,e);pos=e+1;
-    const f=line.split('\t');ban+=parseInt(f[0],36);coBan[ci]=ban;coName[ci]=f[1];coStart[ci]=r;
+    const f=line.split('\t');ban+=parseInt(f[0],36);coBan[ci]=ban;coName[ci]=f[1].indexOf('\x01')>=0||f[1].indexOf('\x02')>=0?f[1].replace(/\x01/g,'股份有限公司').replace(/\x02/g,'有限公司'):f[1];coStart[ci]=r;
     for(let j=2;j<f.length;j++){const p=f[j];if(r>=rT.length){const g=n=>{const a=new n.constructor(n.length*1.3|0);a.set(n);return a};rT=g(rT);rN=g(rN);rR=g(rR);rC=g(rC)}
       rT[r]=parseInt(p[0],36);const t=p.indexOf('~');if(t<0){rN[r]=parseInt(p.slice(1),36);rR[r]=0}else{rN[r]=parseInt(p.slice(1,t),36);rR[r]=parseInt(p.slice(t+1),36)}rC[r]=ci;r++}
     ci++;if(ci%120000===0){step(45+ci/nCo*35,`解析公司與董監事… ${nf.format(ci)} 家`);await sleep(0)}}
@@ -1478,7 +1510,9 @@ function aggregate(acc){
   pMap.forEach(p=>{p.recs.sort((a,b)=>a.ad<b.ad?-1:1);p.n=p.recs.length;p.sal=p.salTotal>0;p.county=mode(p.recs.map(r=>r.county));p.dist=mode(p.recs.map(r=>r.dist));p.first=p.recs[0].ad;p.last=p.recs[p.recs.length-1].ad});
   Object.assign(ST,{dMap,pMap,donors:[...dMap.values()].sort((a,b)=>b.total-a.total),payees:[...pMap.values()].sort((a,b)=>b.total-a.total),totIn,totOut,anon,anonN});
 }
-const zoneCounty=()=>clean($('#mCty').value)||ST.county||'';
+function priCounties(){const ov=clean($('#mCty').value);if(ov)return[...new Set(ov.split(/[、,，\s]+/).map(x=>x.replace(/台/g,'臺')).filter(x=>CITIES.includes(x)))];
+  const s=[];if(ST.county)s.push(ST.county);if(ST.a&&ST.a.cat==='ly'&&!s.includes('臺北市'))s.push('臺北市');return s}
+const zoneCounty=()=>priCounties().join('、');
 const outZone=d=>{const z=ST.county;return!!(z&&d.county&&d.county!==z)};
 
 /* ---------------------------------------------------------------------
@@ -1506,8 +1540,8 @@ function relateCompanies(bans,o={}){
 /* ---------------------------------------------------------------------
    集中捐獻
    --------------------------------------------------------------------- */
-const STRONG=new Set(['own','grp']);
-const RULE_LBL={own:'企業與其董監事',grp:'關係企業',amt:'同額同期',dist:'同區同期同額',fam:'同姓同區同期',cash:'現金同日'};
+const STRONG=new Set(['cap','own','grp']);const CAP_IND=100000,CAP_BIZ=1000000;
+const RULE_LBL={cap:'上限群聚',own:'企業與其董監事',grp:'關係企業',amt:'同額同期',dist:'同區同期同額',fam:'同姓同區同期',cash:'現金同日'};
 const ruleTag=r=>`<span class="rule ${r}">${RULE_LBL[r]}</span>`;
 function clusterRules(){return $$('#cRules input:checked').map(x=>x.value)}
 function windows(recs,W,M,keyOf){ // recs 已含 t；回傳符合的記錄群
@@ -1523,6 +1557,10 @@ function computeClusters(){
   const recs=[];ST.dMap.forEach(d=>{if(d.kind!=='ind'&&d.kind!=='biz')return;d.recs.forEach(r=>{if(r.amt>0)recs.push({...r,dk:d.key,t:dayN(r.ad),dkind:d.kind})})});
   const big=recs.filter(r=>r.amt>=minAmt&&!isNaN(r.t));const add=(rule,title,rs,note)=>{const dks=[...new Set(rs.map(r=>r.dk))];const sig=rule+'|'+dks.slice().sort().join(',');if(ST.clusters.some(c=>c.sig===sig))return;
     const ads=rs.map(r=>r.ad).filter(Boolean).sort();ST.clusters.push({rule,title,note:note||'',dks,recs:rs,sig,total:rs.reduce((a,r)=>a+r.amt,0),n:rs.length,from:ads[0]||'',till:ads[ads.length-1]||'',sameDay:ads[0]===ads[ads.length-1]})};
+  if(rules.has('cap')){const R=+optv('cCapR')||0.8;
+    [['ind',CAP_IND,'個人','10 萬元'],['biz',CAP_BIZ,'企業','100 萬元']].forEach(([kd,CAP,who,capTxt])=>{const capT=CAP*R;
+      windows(recs.filter(r=>r.dkind===kd&&r.amt>=capT&&!isNaN(r.t)),W,M,r=>String(r.amt)).forEach(c=>{const n=new Set(c.recs.map(r=>r.dk)).size;
+        add('cap',`${who}・${money(+c.k)} 元 × ${n} ${kd==='biz'?'家':'人'}${+c.k>=CAP?`（達${who}上限）`:`（接近${who}上限）`}`,c.recs,`${W?W+' 天內':'同一天'}多${kd==='biz'?'家企業':'人'}捐相同金額，金額 ≥ ${who}對同一擬參選人每年上限 ${capTxt}的 ${Math.round(R*100)}%`)})})}
   if(rules.has('amt'))windows(big,W,M,r=>r.amt>0?String(r.amt):null).forEach(c=>add('amt',`${money(+c.k)} 元 × ${new Set(c.recs.map(r=>r.dk)).size} 人`,c.recs));
   if(rules.has('dist'))windows(big,W,M,r=>r.dist&&r.amt>0?r.dist+'|'+r.amt:null).forEach(c=>{const [ds,a]=c.k.split('|');add('dist',`${ds}・${money(+a)} 元 × ${new Set(c.recs.map(r=>r.dk)).size} 人`,c.recs)});
   if(rules.has('fam'))windows(big.filter(r=>r.dkind==='ind'),W,M,r=>{const s=surname(r.name);return s&&r.dist?s+'|'+r.dist:null}).forEach(c=>{const [s,ds]=c.k.split('|');add('fam',`${s} 姓・${ds} × ${new Set(c.recs.map(r=>r.dk)).size} 人`,c.recs)});
@@ -1534,7 +1572,7 @@ function computeClusters(){
       add('own',`${b.name}＋董監事 ${hit.length} 人`,rs,hit.map(h=>`${h.d.name}（${h.title}）`).join('、'))})}
   if(rules.has('grp')&&bizD.length>1){relateCompanies(bizD.map(d=>d.ban)).forEach(g=>{const ds=g.bans.map(b=>ST.dMap.get('B:'+b)).filter(Boolean);if(ds.length<2)return;
     add('grp',`關係企業 ${ds.length} 家`,ds.flatMap(d=>d.recs.map(r=>({...r,dk:d.key,t:dayN(r.ad)}))),g.reasons.slice(0,4).join('；'))})}
-  const RANK={own:0,grp:1,amt:2,dist:3,fam:4,cash:5};
+  const RANK={cap:-1,own:0,grp:1,amt:2,dist:3,fam:4,cash:5};
   ST.clusters.sort((a,b)=>(RANK[a.rule]-RANK[b.rule])||(b.dks.length-a.dks.length)||(b.total-a.total));ST.clusters.forEach((c,i)=>c.no=i+1);
 }
 const clOfKey=dk=>ST.clusters.filter(c=>c.dks.includes(dk));
@@ -1572,15 +1610,37 @@ async function matchPerson(nid,force){
   const ex=ST.match.get(pk);if(ex&&ex.st!=='err'&&!force){applyMatch(nid);return ex}
   const rows=companiesOfName(name);const o={st:'ok',rows,name,target:'',common:false};ST.match.set(pk,o);
   if(!rows.length){o.st='none';applyMatch(nid);return o}
-  const target=zoneCounty()||n.data('county')||'';o.target=target;
+  let tg=priCounties();if(!tg.length&&n.data('county'))tg=[n.data('county')];const target=tg.join('、');o.target=target;o.targets=tg;
   const skip=+optv('mSkip')||150;
   if(rows.length>skip){o.common=true;rows.forEach(r=>{r.county=CTYC[r.ban]||'';r.zone='unk';r.state='pend'});applyMatch(nid);return o}
   await countiesFor(name,rows.map(r=>r.ban),+optv('mPages')||6);
-  rows.forEach(r=>{const c=CTYC[r.ban];r.county=c&&c!=='?'?c:'';r.addr=ADDRC.get(r.ban)||'';r.zone=!r.county||!target?'unk':r.county===target?'same':'oth'});
+  rows.forEach(r=>{const c=CTYC[r.ban];r.county=c&&c!=='?'?c:'';r.addr=ADDRC.get(r.ban)||'';r.zone=!r.county||!tg.length?'unk':tg.includes(r.county)?'same':'oth'});
   rows.sort((a,b)=>(a.zone==='same'?0:a.zone==='unk'?2:1)-(b.zone==='same'?0:b.zone==='unk'?2:1)||TRANK(a.title)-TRANK(b.title));
   const cap=+optv('mCap')||10;let k=0;
   rows.forEach(r=>{if(r.state==='add'||r.state==='rej')return;if(r.zone==='same'&&k<cap){r.state='auto';k++}else r.state='pend'});
-  applyMatch(nid);return o}
+  applyMatch(nid);await ensureSA(o.rows,name);applyMatch(nid);return o}
+/* ---- 同址企業（g0v 地址檢索） ---- */
+const CN={'零':0,'〇':0,'○':0,'一':1,'二':2,'兩':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+function cn2n(s){let n=0,cur=0;for(const c of s){if(c==='十'){n+=(cur||1)*10;cur=0}else if(c==='百'){n+=(cur||1)*100;cur=0}else cur=CN[c]??0}return String(n+cur)}
+const toHalf=s=>s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+function stripVillage(s){return s.replace(/(區|鄉|鎮|市)([^\d路街道段巷弄號市區鄉鎮里村]{1,3})[里村](?=[^\d里村])/,'$1').replace(/\d+鄰/,'')}
+function normAddr(s){if(!s)return'';s=toHalf(String(s)).replace(/[\s　]+/g,'').replace(/臺/g,'台').replace(/^\d{3,6}/,'').replace(/[(（][^)）]*[)）]/g,'');
+  s=s.replace(/([一二三四五六七八九十百〇○零兩]+)(?=[樓段巷弄號之])/g,(m,a)=>cn2n(a));return stripVillage(s).replace(/[-－]/g,'之').replace(/F$/i,'樓')}
+const bldKey=s=>{const n=normAddr(s),i=n.indexOf('號');return i>0?n.slice(0,i+1):n};
+const queryAddr=s=>{s=stripVillage(toHalf(String(s)).replace(/[\s　]+/g,'').replace(/^\d{3,6}/,'').replace(/[(（][^)）]*[)）]/g,''));const i=s.indexOf('號');return i>0?s.slice(0,i+1):s};
+const SAC=new Map();
+async function addressCompanies(addr){const fk=normAddr(addr),bk=bldKey(addr);if(!fk||!/號/.test(fk))return{rows:[],found:0};if(SAC.has(fk))return SAC.get(fk);
+  const full=queryAddr(addr),dist=full.replace(/^.*?[縣市](?=.*?[區鄉鎮市])/,''),road=dist.replace(/^.*?[區鄉鎮市](?=.*?[路街道])/,'');
+  const qs=[...new Set([dist,road].filter(x=>x&&/號$/.test(x)))];if(!qs.length)qs.push(full);const maxP=+optv('mSAp')||3;
+  const list=[];let found=0;
+  for(const q of qs){for(let p=1;p<=maxP;p++){let j;try{j=await g0v(`/search?q=${encodeURIComponent('address:'+q)}&page=${p}`)}catch(e){break}const d=(j&&j.data)||[];found=Math.max(found,+(j&&j.found)||0);list.push(...d);if(d.length<10)break}if(list.length)break}
+  const rows=[],seen=new Set();for(const d of list){const ban=pad8(d['統一編號']||'');if(!isBan(ban)||seen.has(ban))continue;const a=addrFromG0v(d);if(!a||bldKey(a)!==bk)continue;seen.add(ban);ADDRC.set(ban,a);CTYC[ban]=cty(a)||'?';
+    rows.push({ban,name:clean(d['公司名稱']||d['商業名稱']||(coInfo(ban)||{}).name||ban),addr:a,same:normAddr(a)===fk})}
+  const o={rows:rows.filter(r=>r.same),bld:rows.filter(r=>!r.same).length,found};SAC.set(fk,o);return o}
+async function ensureSA(rows,who){if(!optv('mSA'))return;for(const r of rows){if(!(r.state==='auto'||r.state==='add')||r.saDone||!isBan(r.ban))continue;
+    let a=r.addr||ADDRC.get(r.ban);if(!a){await countyOf(r.ban);a=ADDRC.get(r.ban)}if(!a){r.saDone=true;r.sa=[];continue}r.addr=a;
+    $('#mtProg').textContent=`查同址企業：${r.cname}`;const o=await addressCompanies(a);r.sa=o.rows.filter(x=>x.ban!==r.ban);r.saBld=o.bld;r.saDone=true}
+  saveCty()}
 async function runMatches(list){
   if(!list.length)return;let i=0;const pe=$('#mtProg');
   for(const nid of list){i++;pe.textContent=`兼任比對中 ${i}/${list.length}`;try{await matchPerson(nid)}catch(e){console.warn(e);const n=cy.getElementById(nid);if(n.nonempty())ST.match.set(n.data('pk'),{st:'err',rows:[],err:e.message})}
@@ -1610,6 +1670,7 @@ function cardSvg(n){
   const pills=[],pc=n.data('pcc');
   if(n.data('donAmt'))pills.push({t:`捐 ${wan(n.data('donAmt'))}`,f:'#dbeafe',s:'#3b82f6',c:'#1e3a8a'});
   if(n.data('payAmt'))pills.push({t:`付 ${wan(n.data('payAmt'))}`,f:'#fee2e2',s:'#ef4444',c:'#7f1d1d'});
+  if(n.data('pri'))pills.unshift({t:n.hasClass('sa')&&!n.hasClass('mt')?'同址':'優先',f:'#fbeeec',s:'#b3261e',c:'#8f1d17'});
   if(pc&&pc.n)pills.push({t:pc.won?`得標 ${pc.won}`:`投標 ${pc.n}`,f:'#fef3c7',s:'#f59e0b',c:'#92400e'});else if(pc&&pc.st==='loading')pills.push({t:'採購…',f:'#f1f5f9',s:'#cbd5e1',c:'#64748b'});
   pills.forEach(q=>q.w=Math.ceil(tw(q.t,`700 11px ${SF}`)*1.08)+16);const pw=pills.reduce((a,q)=>a+q.w+6,0);
   const W=Math.ceil(tx+72+(pw?pw+6:0)),H=56,P=7;
@@ -1706,6 +1767,7 @@ const STYLE=[
   {selector:'edge[kind="pend"]',style:{'line-color':'#f5b942','line-style':'dashed','line-dash-pattern':[5,4],width:1.8,color:'#92400e','text-border-color':'#fcd9a0'}},
   {selector:'edge[kind="give"]',style:{'line-color':'#d6b56b',width:'data(w)','target-arrow-shape':'triangle','target-arrow-color':'#d6b56b','arrow-scale':.8,color:'#78350f','text-border-color':'#fde68a'}},
   {selector:'edge[kind="rest"]',style:{'line-color':'#94a3b8','line-style':'dashed','line-dash-pattern':[3,4],width:1.4,label:''}},
+  {selector:'edge[kind="addr"]',style:{'line-color':'#0f6b5f','line-style':'dashed','line-dash-pattern':[6,3],width:2,color:'#0b544b','text-border-color':'#b9ded8'}},
   {selector:'edge[kind="clm"]',style:{'line-color':'#e11d48',width:1.6,'line-opacity':.8,label:''}},
   {selector:'edge[kind="gcl"]',style:{'line-color':'#db2777',width:3,'target-arrow-shape':'triangle','target-arrow-color':'#db2777',color:'#831843','text-border-color':'#fbcfe8'}},
   {selector:'edge[kind="gm"]',style:{'line-color':'#f472b6','line-style':'dashed','line-dash-pattern':[6,3],width:1.8,color:'#9d174d','text-border-color':'#fbcfe8'}},
@@ -1782,7 +1844,10 @@ function applyMatch(nid){
   const pid='H:'+pk;
   m.rows.forEach(r=>{const cid='C:'+r.ban;const on=r.state==='auto'||r.state==='add';const e=cy.getElementById(`role|${nid}|${cid}`);
     if(on){const ex=cy.getElementById(cid).nonempty();const near=n.position();const c=upsert(cid,{...companyData(r.ban,r.cname),county:r.county||companyData(r.ban,r.cname).county,_pos:{x:near.x+260+Math.random()*60,y:near.y+(Math.random()-.5)*160}},'mt');
-      addEdge(nid,cid,'role',r.title+(r.state==='add'?'（人工確認）':'（同縣市）'),{'姓名':m.name,'公司':r.cname,'統一編號':isBan(r.ban)?r.ban:'無統編','職稱':r.title,'所代表法人':r.rep||'','公司所在縣市':r.county||'未查得','比對依據':r.state==='add'?'同名，經使用者確認':'同名＋與選區同縣市（自動）','資料來源':'全國董監事 CSV（115/12/03）'},{manual:r.state==='add'});
+      c.data('pri',true);
+      (r.sa||[]).slice(0,+optv('mSAcap')||20).forEach(s=>{const sid='C:'+s.ban;const sx=cy.getElementById(sid).nonempty();const cp=c.position();upsert(sid,{...companyData(s.ban,s.name),county:cty(s.addr),addr:s.addr,_pos:{x:cp.x+240,y:cp.y+(Math.random()-.5)*140}},'sa').data('pri',true);
+        addEdge(cid,sid,'addr','同址',{'公司':r.cname,'同址企業':s.name,'統一編號':s.ban,'登記地址':s.addr,'比對':'與薪資對象兼任企業同一地址（含樓層）','來源':'g0v 台灣公司資料（地址檢索）'});if(!sx)queuePcc()});
+      addEdge(nid,cid,'role',r.title+(r.state==='add'?'（人工確認）':'（優先縣市）'),{'姓名':m.name,'公司':r.cname,'統一編號':isBan(r.ban)?r.ban:'無統編','職稱':r.title,'所代表法人':r.rep||'','公司所在縣市':r.county||'未查得','比對依據':r.state==='add'?'同名，經使用者確認':'同名＋位於優先確認縣市（自動）','同址企業':r.sa?`${r.sa.length} 家`+(r.saBld?`（同門牌另有 ${r.saBld} 家）`:''):'','資料來源':'全國董監事 CSV（115/12/03）'},{manual:r.state==='add'});
       if(!ex)queuePcc()}
     else if(e.nonempty())e.remove()});
   const pend=m.rows.filter(r=>r.state==='pend').length;const p=cy.getElementById(pid);
@@ -1839,8 +1904,11 @@ function layoutSplit(k){
   const rest=cy.nodes('[kind="rest"]');rest.forEach(n=>{const s=n.data('side');const L=s==='in'?left:right;const bb=L.length?L.boundingBox():{y2:0};n.position({x:s==='in'?-rw-W(n)/2:rw+W(n)/2,y:bb.y2+90});done.add(n.id())});
   // 外圈：與已排節點相連的其他節點（兼任企業、待核對、董監事、其他受贈者）
   const outer=(side,x0)=>{const kids=[];cy.nodes().not('[kind="group"]').forEach(n=>{if(done.has(n.id())||n.locked())return;const par=n.neighborhood('node').filter(m=>done.has(m.id())&&m.id()!==rid);if(!par.length)return;const p=par.first();const px=p.position('x');if((side>0)!==(px>=0))return;kids.push({n,py:p.position('y'),p})});
-    kids.sort((a,b)=>a.py-b.py);let lastY=-Infinity;const cw=Math.max(0,...kids.map(o=>W(o.n)));
-    kids.forEach(o=>{const h=o.n.boundingBox({includeLabels:true}).h;const y=Math.max(o.py,lastY+h/2+14*k);o.n.position({x:side>0?x0+cw/2:x0-cw/2,y});lastY=y+h/2;done.add(o.n.id())});return kids.length?(side>0?x0+cw:x0-cw):x0};
+    kids.sort((a,b)=>a.py-b.py);const cw=Math.max(0,...kids.map(o=>W(o.n)))+40*k;if(!kids.length)return x0;
+    const C=Math.max(1,Math.ceil(kids.length/(R*1.4)));const per=Math.ceil(kids.length/C);let x=x0;
+    for(let c=0;c<C;c++){const col=kids.slice(c*per,c*per+per);let lastY=-Infinity;const rowH=64+14*k;const top=col.length>R?-(col.length-1)/2*rowH:null;
+      col.forEach((o,i)=>{const h=o.n.boundingBox({includeLabels:true}).h;const y=top!=null?top+i*rowH:Math.max(o.py,lastY+h/2+14*k);o.n.position({x:side>0?x+cw/2:x-cw/2,y});lastY=y+h/2;done.add(o.n.id())});x=side>0?x+cw:x-cw}
+    return x};
   let ox=outer(1,rx+160*k);ox=outer(1,ox+120*k);let ol=outer(-1,lx-160*k);ol=outer(-1,ol-120*k);
   const left2=cy.nodes().not('[kind="group"]').filter(n=>!done.has(n.id())&&!n.locked());
   if(left2.length){const bb=cy.nodes().not('[kind="group"]').filter(n=>done.has(n.id())).boundingBox();left2.layout({name:'grid',boundingBox:{x1:bb.x1,y1:bb.y2+120,w:Math.max(600,bb.w),h:Math.max(200,Math.ceil(left2.length/8)*90)},avoidOverlap:true,fit:false}).run()}
@@ -1882,7 +1950,7 @@ function refresh(){
 const kv=o=>Object.entries(o||{}).filter(([,v])=>v!==''&&v!=null).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
 const elName=el=>el.isNode()?(el.data('name')||el.data('label')):el.data('label');
 function nodeRaw(n){const k=n.data('kind'),r={...(n.data('raw')||{})};
-  if(k==='company'){const c=coInfo(n.data('ban'));r['統一編號']=isBan(n.data('ban'))?n.data('ban'):'無統一編號';if(n.data('county'))r['所在縣市']=n.data('county');if(n.data('donAmt'))r['捐獻本帳戶']=money(n.data('donAmt'))+' 元';if(n.data('payAmt'))r['本帳戶支付']=money(n.data('payAmt'))+' 元';if(c)r['董監事']=c.dirs.slice(0,6).map(d=>`${d.title} ${d.name}`).join('、')+(c.dirs.length>6?` 等 ${c.dirs.length} 人`:'');const pc=n.data('pcc');if(pc&&pc.st==='ok')r['採購']=`${pc.n} 案（得標 ${pc.won}，選區縣市機關 ${pc.zone}）`}
+  if(k==='company'){const c=coInfo(n.data('ban'));r['統一編號']=isBan(n.data('ban'))?n.data('ban'):'無統一編號';if(n.data('county'))r['所在縣市']=n.data('county');if(n.data('donAmt'))r['捐獻本帳戶']=money(n.data('donAmt'))+' 元';if(n.data('payAmt'))r['本帳戶支付']=money(n.data('payAmt'))+' 元';if(c)r['董監事']=c.dirs.slice(0,6).map(d=>`${d.title} ${d.name}`).join('、')+(c.dirs.length>6?` 等 ${c.dirs.length} 人`:'');const pc=n.data('pcc');if(pc&&pc.st==='ok')r['採購']=`${pc.n} 案（得標 ${pc.won}，優先縣市機關 ${pc.zone}）`}
   if(k==='person'){if(n.data('donAmt'))r['捐獻本帳戶']=money(n.data('donAmt'))+' 元';if(n.data('salAmt'))r['領取人事費用']=money(n.data('salAmt'))+' 元';else if(n.data('payAmt'))r['本帳戶支付']=money(n.data('payAmt'))+' 元';if(n.data('county'))r['申報地址縣市']=n.data('county');const m=ST.match.get(n.data('pk'));if(m)r['兼任比對']=m.st==='none'?'全國董監事查無同名':m.st==='err'?'比對失敗':`同名董監事 ${m.rows.length} 家：圖上 ${m.rows.filter(x=>x.state==='auto'||x.state==='add').length}、待核對 ${m.rows.filter(x=>x.state==='pend').length}`;const cl=clOfKey(n.data('dk'));if(cl.length)r['集中捐獻']=cl.map(c=>'#'+c.no+' '+RULE_LBL[c.rule]).join('、')}
   if(k==='company'){const cl=clOfKey(n.data('dk'));if(cl.length)r['集中捐獻']=cl.map(c=>'#'+c.no+' '+RULE_LBL[c.rule]).join('、')}
   return r}
@@ -1957,7 +2025,7 @@ function openPend(pk){
   const m=ST.match.get(pk);if(!m)return;const pn=cy.nodes('[kind="person"]').filter(p=>p.data('pk')===pk);const nid=pn.id();const pc=pn.data('county')||'';
   const grp={same:[],oth:[],unk:[]};m.rows.forEach((r,i)=>{if(r.state==='pend')grp[r.zone].push(i)});
   const item=i=>{const r=m.rows[i];const c=coInfo(r.ban);const others=c?c.dirs.filter(d=>d.name!==m.name).slice(0,5).map(d=>d.title+' '+d.name).join('、'):'';
-    return`<label class="it"><input type="checkbox" data-i="${i}"><div><b>${esc(r.cname)}</b> <span class="mbadge ${r.zone==='same'?'same':r.zone==='oth'?'oth':'unk'}">${esc(r.county||'縣市不明')}</span>${pc&&r.county===pc&&pc!==m.target?' <span class="mbadge same">與此人申報地址同縣市</span>':''}<small>${isBan(r.ban)?'統編 '+r.ban:'無統一編號'}・${esc(r.title)}${r.rep?'・代表 '+esc(r.rep):''}${r.addr?'<br>'+esc(r.addr):''}${others?'<br>其他董監事：'+esc(others):''}</small></div><a class="ext" href="${isBan(r.ban)?'https://findbiz.nat.gov.tw/fts/query/QueryCmpyDetail/queryCmpyDetail.do?banNo='+r.ban:'#'}" target="_blank" rel="noopener">商工登記 ↗</a></label>`};
+    return`<label class="it"><input type="checkbox" data-i="${i}"><div><b>${esc(r.cname)}</b> <span class="mbadge ${r.zone==='same'?'same':r.zone==='oth'?'oth':'unk'}">${esc(r.county||'縣市不明')}</span>${pc&&r.county===pc&&!(m.targets||[]).includes(pc)?' <span class="mbadge same">與此人申報地址同縣市</span>':''}<small>${isBan(r.ban)?'統編 '+r.ban:'無統一編號'}・${esc(r.title)}${r.rep?'・代表 '+esc(r.rep):''}${r.addr?'<br>'+esc(r.addr):''}${others?'<br>其他董監事：'+esc(others):''}</small></div><a class="ext" href="${isBan(r.ban)?'https://findbiz.nat.gov.tw/fts/query/QueryCmpyDetail/queryCmpyDetail.do?banNo='+r.ban:'#'}" target="_blank" rel="noopener">商工登記 ↗</a></label>`};
   const sec=(t,arr)=>arr.length?`<div class="ch">${t}（${arr.length}）</div>`+arr.map(item).join(''):'';
   $('#dbox').className='dbox wide';
   $('#dbox').innerHTML=`<h3>核對同名董監事：${esc(m.name)}</h3><p class="dsub">以下公司的董監事與「${esc(m.name)}」同名，但${m.common?'此姓名在全國過於常見，未自動查地址':'登記縣市與比對縣市（'+esc(m.target||'未設定')+'）不同或查不到'}。<b>同名不等於同一人</b>，請參考公司所在地、其他董監事、職稱等資訊，勾選確認為同一人者再加入圖面。</p>
@@ -1967,7 +2035,8 @@ function openPend(pk){
   $('#dlg').classList.add('on');const close=()=>$('#dlg').classList.remove('on');
   $('#pdX').onclick=close;$('#pdAll').onclick=()=>$$('#dbox .pdl input').forEach(x=>x.checked=true);
   const sel=()=>$$('#dbox .pdl input:checked').map(x=>+x.dataset.i);
-  $('#pdOk').onclick=()=>{const s=sel();if(!s.length)return toast('請先勾選');snapshot();s.forEach(i=>m.rows[i].state='add');applyMatch(nid);close();regroup();layoutSoft();refresh();toast(`已加入 ${s.length} 家（標示為人工確認）`)};
+  $('#pdOk').onclick=async()=>{const s=sel();if(!s.length)return toast('請先勾選');snapshot();s.forEach(i=>m.rows[i].state='add');applyMatch(nid);close();regroup();layoutSoft();refresh();toast(`已加入 ${s.length} 家（標示為人工確認），查詢同址企業中…`);
+    await ensureSA(m.rows,m.name);$('#mtProg').textContent='';applyMatch(nid);regroup();layoutSoft();refresh();queuePcc()};
   $('#pdRej').onclick=()=>{const s=sel();if(!s.length)return toast('請先勾選');s.forEach(i=>m.rows[i].state='rej');applyMatch(nid);close();refresh();toast(`已將 ${s.length} 家標為非同一人`)};
 }
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').classList.remove('on')});
@@ -2204,45 +2273,48 @@ async function fetchPcc(ban){const ex=PCC.get(ban);if(ex&&ex.st!=='err')return e
 function pccSum(o){if(!o)return null;const won=o.recs.filter(r=>r.role==='得標');return{st:o.st,n:o.recs.length,won:won.length,amt:won.reduce((s,r)=>s+(r.award||0),0),zone:o.recs.filter(r=>zoneOfUnit(r.unit)==='zone').length}}
 let pccT=null;function markPcc(ban){const n=cy.getElementById('C:'+ban);if(n.nonempty()){n.data('pcc',pccSum(PCC.get(ban)));paint(n)}clearTimeout(pccT);pccT=setTimeout(()=>{pccKpi();const c=$('#tabs button.on');if(c&&c.dataset.t==='pcc')renderPcc()},300)}
 const pq=[];let pqRun=0;
-function queuePcc(force){if(!cy||(!optv('autoPcc')&&!force))return;cy.nodes('[kind="company"]').forEach(n=>{const b=n.data('ban');if(isBan(b)&&!PCC.has(b)&&!pq.includes(b))pq.push(b)});pump()}
+function pccIn(n){const sc=optv('pccScope')||'pri';return sc==='all'||!!n.data('pri')||(sc==='priDon'&&n.data('donAmt')>0)}
+function queuePcc(force){if(!cy||(!optv('autoPcc')&&!force))return;const L=cy.nodes('[kind="company"]').filter(n=>isBan(n.data('ban'))&&(force==='all'||pccIn(n))).toArray().sort((a,b)=>(!!b.data('pri'))-(!!a.data('pri')));
+  L.forEach(n=>{const b=n.data('ban');if(!PCC.has(b)&&!pq.includes(b)){if(n.data('pri'))pq.unshift(b);else pq.push(b)}});pump()}
 function pump(){while(pqRun<2&&pq.length){const b=pq.shift();pqRun++;fetchPcc(b).finally(()=>{pqRun--;pump()})}$('#pccProg').textContent=pq.length||pqRun?`採購查詢中，剩 ${pq.length+pqRun} 家`:''}
-function pccRows(){const rows=[];if(!cy)return rows;cy.nodes('[kind="company"]').forEach(n=>{const o=PCC.get(n.data('ban'));if(o&&o.st==='ok')o.recs.forEach(r=>rows.push({...r,comp:n.data('name'),ban:n.data('ban'),nid:n.id()}))});return rows}
+function pccRows(){const rows=[];if(!cy)return rows;cy.nodes('[kind="company"]').forEach(n=>{const o=PCC.get(n.data('ban'));if(o&&o.st==='ok')o.recs.forEach(r=>rows.push({...r,comp:n.data('name'),ban:n.data('ban'),nid:n.id(),pri:!!n.data('pri')}))});return rows}
 function pccKpi(){const rows=pccRows();const w=rows.filter(r=>r.role==='得標').length;$('#kT').innerHTML=String(rows.length);$('#kTl').textContent=rows.length?`採購（得標 ${w}）`:'採購案件';$('#tP').textContent=rows.length}
 const AG_CENTRAL=['總統府','國家安全會議','國家安全局','行政院','立法院','司法院','考試院','監察院','內政部','外交部','國防部','財政部','教育部','法務部','經濟部','交通部','勞動部','衛生福利部','環境部','文化部','數位發展部','農業部','銓敘部','考選部','審計部','國家發展委員會','國家科學及技術委員會','大陸委員會','金融監督管理委員會','海洋委員會','僑務委員會','國軍退除役官兵輔導委員會','原住民族委員會','客家委員會','公共工程委員會','中央選舉委員會','公平交易委員會','國家通訊傳播委員會','核能安全委員會','運動部','國立故宮博物院','中央銀行','主計總處','人事行政總處','原子能委員會','科技部','農業委員會','環境保護署','體育署'];
 const AG_RULES=[/台灣電力|臺灣電力|台灣中油|臺灣中油|台灣糖業|臺灣糖業|台灣自來水|臺灣自來水|台灣國際造船|臺灣鐵路|台灣鐵路|國營臺灣鐵路|中華郵政|桃園國際機場|臺灣港務|台灣港務|鐵道局|公路局|高速公路局|觀光署|民用航空局|中央氣象署|臺灣菸酒|台灣菸酒|國稅局|關務署|國有財產署|榮民總醫院|榮民醫院|榮譽國民之家|榮民之家|退輔會|榮民工程|^(陸軍|海軍|空軍|國軍|聯合後勤|憲兵|軍備局|後備指揮部|國防大學)|地方法院|高等法院|最高法院|行政法院|地方檢察署|高等檢察署|最高檢察署|調查局|矯正署|監獄|看守所|警政署|移民署|消防署|國土管理署|營建署|健康保險署|疾病管制署|食品藥物管理署|水利署|產業園區管理局|林業及自然保育署|農田水利署|農糧署|漁業署|海巡署|^國立/];
 const agNorm=s=>String(s||'').replace(/台/g,'臺').replace(/\s/g,'');
 const ZC=new Map();
-function zoneOfUnit(u){u=agNorm(u);const k=u+'|'+ST.county;if(ZC.has(k))return ZC.get(k);let z='other';
-  for(const [o,n] of Object.entries(OLDC))if(u.startsWith(o)){z=n===ST.county?'zone':'city'}
-  if(z==='other'){const c=CITIES.find(x=>u.startsWith(x));if(c)z=c===ST.county?'zone':'city';else if(AG_CENTRAL.some(x=>u.startsWith(x)||u.startsWith('行政院'+x))||AG_RULES.some(re=>re.test(u)))z='central'}
+function zoneOfUnit(u){u=agNorm(u);const pc=priCounties();const k=u+'|'+pc.join();if(ZC.has(k))return ZC.get(k);let z='other';
+  for(const [o,n] of Object.entries(OLDC))if(u.startsWith(o)){z=pc.includes(n)?'zone':'city'}
+  if(z==='other'){const c=CITIES.find(x=>u.startsWith(x));if(c)z=pc.includes(c)?'zone':'city';else if(AG_CENTRAL.some(x=>u.startsWith(x)||u.startsWith('行政院'+x))||AG_RULES.some(re=>re.test(u)))z='central'}
   ZC.set(k,z);return z}
-const ZL={zone:'選區縣市機關',central:'中央機關',city:'其他縣市機關',other:'未能歸類'};
-let pRole='all',pZone='all',pView='list';
+const ZL={zone:'優先縣市機關',central:'中央機關',city:'其他縣市機關',other:'未能歸類'};
+let pRole='all',pZone='all',pView='list',pPri=true;
 function cmpRows(){const out=[];ST.dMap.forEach(d=>{if(d.kind!=='biz'||!isBan(d.ban))return;const o=PCC.get(d.ban);const ref=d.first;const r={name:d.name,ban:d.ban,ref,don:d.total,st:o?o.st:'none',bw:0,ba:0,aw:0,aa:0,azw:0,aza:0,bzw:0,nid:compNodeId(d.key,d.ban,d.name)};
   if(o&&o.st==='ok')o.recs.filter(x=>x.role==='得標').forEach(x=>{const af=x.date>=ref;const z=zoneOfUnit(x.unit)==='zone';if(af){r.aw++;r.aa+=x.award||0;if(z){r.azw++;r.aza+=x.award||0}}else{r.bw++;r.ba+=x.award||0;if(z)r.bzw++}});out.push(r)});return out}
 function renderPcc(){const p=$('#p-pcc');if(!cy){p.innerHTML='';return}
-  const comps=cy.nodes('[kind="company"]').filter(n=>isBan(n.data('ban')));const st={ok:0,loading:0,err:0,none:0};comps.forEach(n=>{const o=PCC.get(n.data('ban'));st[o?o.st:'none']++});
+  const comps=cy.nodes('[kind="company"]').filter(n=>isBan(n.data('ban'))&&pccIn(n));const st={ok:0,loading:0,err:0,none:0};comps.forEach(n=>{const o=PCC.get(n.data('ban'));st[o?o.st:'none']++});
   const all=pccRows();all.forEach(r=>r.zone=zoneOfUnit(r.unit));const won=all.filter(r=>r.role==='得標');
   const zc=z=>won.filter(r=>r.zone===z);
-  let h=`<div class="psum"><div><span>已查公司</span><b>${st.ok}/${comps.length}</b></div><div><span>案件（得標）</span><b>${all.length}（${won.length}）</b></div><div><span>得標：${esc(ST.county||'選區')}機關</span><b>${zc('zone').length} 案・${wan(zc('zone').reduce((s,r)=>s+(r.award||0),0))}</b></div><div><span>得標：中央機關</span><b>${zc('central').length} 案・${wan(zc('central').reduce((s,r)=>s+(r.award||0),0))}</b></div></div>`;
+  let h=`<div class="psum"><div><span>已查公司</span><b>${st.ok}/${comps.length}</b></div><div><span>案件（得標）</span><b>${all.length}（${won.length}）</b></div><div><span>得標：${esc(priCounties().join('、')||'選區')}機關</span><b>${zc('zone').length} 案・${wan(zc('zone').reduce((s,r)=>s+(r.award||0),0))}</b></div><div><span>得標：中央機關</span><b>${zc('central').length} 案・${wan(zc('central').reduce((s,r)=>s+(r.award||0),0))}</b></div></div>`;
   if(st.loading||st.err)h+=`<div class="pst">${st.loading?`查詢中 ${st.loading} 家。`:''}${st.err?`${st.err} 家查詢失敗，<a class="lnk" id="pccRetry">重試</a>。`:''}</div>`;
   const chips=`<div class="chipset"><button data-pv="list" class="${pView==='list'?'on':''}">案件清單</button><button data-pv="cmp" class="${pView==='cmp'?'on':''}">捐款前後</button></div>`;
   if(pView==='cmp'){const rows=cmpRows();
     const S=k=>rows.reduce((s,r)=>s+r[k],0);
-    h+=`<div class="cmp"><div><span>捐款前得標</span><b>${S('bw')} 案・${wan(S('ba'))}</b></div><div><span>捐款後得標</span><b>${S('aw')} 案・${wan(S('aa'))}</b></div><div><span>捐款後得標（${esc(ST.county||'選區')}機關）</span><b>${S('azw')} 案・${wan(S('aza'))}</b></div></div>`;
+    h+=`<div class="cmp"><div><span>捐款前得標</span><b>${S('bw')} 案・${wan(S('ba'))}</b></div><div><span>捐款後得標</span><b>${S('aw')} 案・${wan(S('aa'))}</b></div><div><span>捐款後得標（${esc(priCounties().join('、')||'選區')}機關）</span><b>${S('azw')} 案・${wan(S('aza'))}</b></div></div>`;
     h+=pbar('cmp','篩選企業…',chips)+tbl('cmp',[{k:'name',t:'捐贈企業',f:r=>`<b>${esc(r.name)}</b><br><small style="color:var(--mute)">${r.ban}</small>`,csv:r=>r.name},{k:'ban',t:'統編'},
       {k:'ref',t:'首次捐款',d:1,f:r=>esc(adToRoc(r.ref)),csv:r=>adToRoc(r.ref)},{k:'don',t:'捐款',n:1,f:r=>money(r.don),csv:r=>r.don},
       {k:'bw',t:'前：得標',n:1},{k:'ba',t:'前：金額',n:1,f:r=>money(r.ba),csv:r=>r.ba},{k:'aw',t:'後：得標',n:1},{k:'aa',t:'後：金額',n:1,f:r=>money(r.aa),csv:r=>r.aa},
       {k:'azw',t:'後：選區機關',n:1},{k:'aza',t:'後：選區機關金額',n:1,f:r=>money(r.aza),csv:r=>r.aza},{k:'st',t:'查詢',v:r=>({ok:'完成',loading:'查詢中',err:'失敗',none:'未查'})[r.st]}],rows,{k:'aa',nid:r=>r.nid})+
-      `<div class="note" style="padding:8px 12px">以該企業對本帳戶的首次捐款日為基準，比較前後的得標案件（決標日期）。總決標金額為標案整體金額。只列有統一編號的捐贈企業；未在圖上的企業不會自動查採購，可在左側調高捐贈者上限。</div>`}
-  else{const rows=all.filter(r=>(pRole==='all'||r.role===pRole)&&(pZone==='all'||r.zone===pZone));
-    const ch2=`<select id="pRole" style="width:auto;height:32px"><option value="all">全部角色</option>${['得標','未得標','投標','相關'].map(x=>`<option${pRole===x?' selected':''}>${x}</option>`).join('')}</select><select id="pZone" style="width:auto;height:32px"><option value="all">全部機關</option>${Object.entries(ZL).map(([k,v])=>`<option value="${k}"${pZone===k?' selected':''}>${v}</option>`).join('')}</select>`;
+      ((optv('pccScope')||'pri')==='pri'?`<div class="pst">採購查詢範圍目前為「優先確認企業」，捐贈企業未查採購。<a class="lnk" id="pccDon">改查捐贈企業</a></div>`:'')+`<div class="note" style="padding:8px 12px">以該企業對本帳戶的首次捐款日為基準，比較前後的得標案件（決標日期）。總決標金額為標案整體金額。只列有統一編號的捐贈企業；未在圖上的企業不會自動查採購，可在左側調高捐贈者上限。</div>`}
+  else{const rows=all.filter(r=>(pRole==='all'||r.role===pRole)&&(pZone==='all'||r.zone===pZone)&&(!pPri||r.pri));
+    const ch2=`<label class="tg" style="font-size:12px;gap:6px;white-space:nowrap">只看優先確認企業（${all.filter(r=>r.pri).length}）<input type="checkbox" id="pPri" ${pPri?'checked':''}></label><select id="pRole" style="width:auto;height:32px"><option value="all">全部角色</option>${['得標','未得標','投標','相關'].map(x=>`<option${pRole===x?' selected':''}>${x}</option>`).join('')}</select><select id="pZone" style="width:auto;height:32px"><option value="all">全部機關</option>${Object.entries(ZL).map(([k,v])=>`<option value="${k}"${pZone===k?' selected':''}>${v}</option>`).join('')}</select>`;
     h+=pbar('pcc','篩選：標案、公司、機關…',chips+ch2)+tbl('pcc',[{k:'date',t:'日期',d:1},{k:'comp',t:'公司',f:r=>esc(r.comp)},{k:'title',t:'標案',f:r=>r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)},
       {k:'unit',t:'機關',f:r=>esc(r.unit)+`<br><small style="color:var(--mute)">${ZL[r.zone]}</small>`,csv:r=>r.unit},{k:'zone',t:'機關歸類',v:r=>ZL[r.zone]},
       {k:'role',t:'角色',f:r=>`<span class="role ${{得標:'w',未得標:'l',投標:'b'}[r.role]||'o'}">${r.role}</span>`,csv:r=>r.role},{k:'award',t:'總決標金額',n:1,v:r=>r.award||0,f:r=>money(r.award),csv:r=>r.award??''},{k:'job',t:'案號'}],rows,{k:'date',nid:r=>r.nid})}
   p.innerHTML=h;
   p.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{pView=b.dataset.pv;renderPcc()});
-  const r1=$('#pRole');if(r1)r1.onchange=()=>{pRole=r1.value;renderPcc()};const r2=$('#pZone');if(r2)r2.onchange=()=>{pZone=r2.value;renderPcc()};
+  const pp=$('#pPri');if(pp)pp.onchange=()=>{pPri=pp.checked;renderPcc()};const r1=$('#pRole');if(r1)r1.onchange=()=>{pRole=r1.value;renderPcc()};const r2=$('#pZone');if(r2)r2.onchange=()=>{pZone=r2.value;renderPcc()};
+  const pd=$('#pccDon');if(pd)pd.onclick=()=>{$('#pccScope').value='priDon';queuePcc(true);renderPcc()};
   const rt=$('#pccRetry');if(rt)rt.onclick=()=>{[...PCC.entries()].forEach(([b,o])=>{if(o.st==='err')PCC.delete(b)});queuePcc(true)}}
 
 /* ---------------- 集團、節點 ---------------- */
@@ -2273,7 +2345,7 @@ function renderRes(){const box=$('#results'),q=$('#q').value;
   if(!L.length){box.innerHTML='<p>查無符合的帳戶。可改選「全部公職候選人」或放寬條件。</p>';return}
   box.innerHTML=`<p>找到 ${nf.format(L.length)} 個帳戶</p>`+L.slice(0,resLim).map(a=>`<a data-acc="${esc(a.key)}"><b>${esc(a.name)}</b><small>${esc(a.el)}・${esc(a.county||'全國')}${a.dist?'・'+esc(a.dist):''}</small><div class="tg2"><span class="k">${CAT_LBL[a.cat]}</span><span>${a.fil.length} 份申報</span></div></a>`).join('')+(L.length>resLim?`<span class="more" id="resMore">再列 60 筆（尚有 ${L.length-resLim}）</span>`:'');
   box.querySelectorAll('[data-acc]').forEach(x=>x.onclick=()=>loadRepByKey(x.dataset.acc));const m=$('#resMore');if(m)m.onclick=()=>{resLim+=60;renderRes()}}
-function bizSearchUI(){const box=$('#results');const q=clean($('#q').value);if(!q){box.innerHTML='<p>輸入公司名稱或統一編號，查這家公司捐給哪些候選人。</p>';return}
+function bizSearchUI(){const box=$('#results');const q=clean($('#q').value);if(!DIR.ready){box.innerHTML='<p>公司登記資料載入中，完成後會自動列出結果…</p>';return}if(!q){box.innerHTML='<p>輸入公司名稱或統一編號，查這家公司捐給哪些候選人。</p>';return}
   const L=searchCompanies(q,15);if(!L.length){box.innerHTML='<p>內建公司登記資料查無此公司。</p>';return}
   box.innerHTML=L.map(c=>`<a data-ban="${c.ban}"><b>${esc(c.name)}</b><small>${isBan(c.ban)?'統編 '+c.ban:'無統一編號'}</small></a>`).join('');
   box.querySelectorAll('[data-ban]').forEach(x=>x.onclick=()=>loadBiz(x.dataset.ban))}
@@ -2290,23 +2362,26 @@ $('#go').onclick=()=>{onSearch();const f=$('#results [data-acc],#results [data-b
    載入民意代表
    --------------------------------------------------------------------- */
 function setCase(t){$('#caseName').textContent=t||'尚未查詢';document.title=(t?t+'｜':'')+'民意代表政治獻金關聯平台'}
+let DIR_P=null;
+async function needDir(){if(DIR.ready)return true;if(!DIR_P)return false;busy(true,'等待公司登記資料載入完成…');try{await DIR_P}catch(e){}return DIR.ready}
 async function loadRepByKey(key){const a=ACCS.find(x=>x.key===key);if(!a)return toast('名冊中找不到此帳戶');return loadRep(a)}
 async function loadRep(a){
   if(busyFlag)return toast('上一個查詢還在進行中');
   busy(true,'下載申報檔…');setCase(`${a.name}｜${a.el}`);$('#lastQ').textContent=nowStr();
   try{const acc=await loadAccount(a,m=>busy(true,m));
+    if(!await needDir())throw new Error('公司登記資料尚未載入');
     busy(true,'彙整與比對…');await sleep(20);
     Object.assign(ST,{a,acc,county:CITIES.includes(a.county)?a.county:'',match:new Map(),qdate:nowStr()});TLX={cols:TLX.cols,ev:[],vals:{}};IMPORTED=null;if(linkMode)linkCancel();
-    $('#zoneHint').textContent=ST.county?`選區縣市：${ST.county}（自動）`:'全國性選區：未指定縣市時，改用各薪資對象申報地址的縣市';
+    $('#zoneHint').textContent=priCounties().length?`優先確認縣市：${priCounties().join('、')}${a.cat==='ly'?'（選區＋臺北市）':'（選區）'}`:'全國性選區：未指定縣市時，改用各薪資對象申報地址的縣市';
     aggregate(acc);computeClusters();buildGraph();
     if(acc.files.some(f=>f.err))warn(`有 ${acc.files.filter(f=>f.err).length} 份申報檔下載失敗，資料可能不完整`);
     if(a.newer)toast(`名冊快照後有 ${a.newer} 個新版次，已自動採用`);
     busy(false);userTab=false;showDetail(cy.nodes('[kind="rep"]').first());
     queuePcc();
-    if(optv('mAuto')){const ids=cy.nodes('[kind="person"]').filter(n=>n.data('salAmt')>0).sort((x,y)=>y.data('salAmt')-x.data('salAmt')).map(n=>n.id());runMatches(ids)}
+    if(optv('mAuto')){const ids=cy.nodes('[kind="person"]').filter(n=>n.data('salAmt')>0).sort((x,y)=>y.data('salAmt')-x.data('salAmt')).map(n=>n.id());runMatches(ids).then(traceAuto)}else traceAuto();
   }catch(e){busy(false);warn('查詢失敗：'+e.message);console.error(e)}}
 /* 捐贈企業模式 */
-async function loadBiz(ban){if(busyFlag)return;const c=coInfo(ban);busy(true,'查詢此企業的政治獻金…');
+async function loadBiz(ban){if(busyFlag)return;if(!await needDir()){busy(false);return}const c=coInfo(ban);busy(true,'查詢此企業的政治獻金…');
   try{const t=await ghFetch(`report/incomes/business/${ban}.csv`,'text');const rs=parseCsv(t).map(r=>({el:clean(r['選舉']),to:clean(r['捐贈對象']),ad:rocToAd(r['捐贈日期']),amt:+String(r['捐贈金額']||0).replace(/,/g,'')||0}));
     drawDonorStar({kind:'company',id:'C:'+ban,name:(c&&c.name)||ban,ban},rs,'此企業');busy(false)}
   catch(e){busy(false);warn(e.nf?'GitHub 彙整檔查無此企業的捐獻紀錄':'查詢失敗：'+e.message)}}
@@ -2326,15 +2401,16 @@ function drawDonorStar(seed,rs,who){
 /* 設定變更：即時重算 */
 const reBuild=()=>{if(!ST.acc)return;snapshot();computeClusters();buildGraph();for(const [pk,m] of ST.match){const n=cy.nodes('[kind="person"]').filter(x=>x.data('pk')===pk);if(n.nonempty())applyMatch(n.id())}regroup();layoutSoft();refresh();queuePcc()};
 ['topIn','minIn','pctOut','sBiz','sInd','sOrg','sCl','sPay','sSal','topSal'].forEach(id=>$('#'+id).addEventListener('change',reBuild));
-['cOn','cWin','cMin','cAmt','clEdge'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(!ST.acc)return;computeClusters();if(optv('sCl'))reBuild();else{markClusters();refresh()}}));
-$('#cRules').addEventListener('change',()=>{if(!ST.acc)return;computeClusters();if(optv('sCl'))reBuild();else{markClusters();refresh()}});
+['cOn','cWin','cMin','cAmt','clEdge','cCapR'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(!ST.acc)return;computeClusters();if(optv('sCl'))reBuild();else{markClusters();refresh()}traceAuto()}));
+$('#cRules').addEventListener('change',()=>{if(!ST.acc)return;computeClusters();if(optv('sCl'))reBuild();else{markClusters();refresh()}traceAuto()});
+$('#pccScope').addEventListener('change',()=>queuePcc(true));
 ['gOn','gDir','gRep','gCorp','gK'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(!cy)return;snapshot();regroup();layoutSoft();refresh();if(ST.acc&&$$('#cRules input[value="grp"]:checked').length){computeClusters();markClusters()}}));
-$('#mCtyGo').onclick=async()=>{if(!ST.acc)return toast('請先查詢民意代表');const t=zoneCounty();if(t&&!CITIES.includes(t))return warn('請輸入完整縣市名稱，例如「臺北市」');
+$('#mCtyGo').onclick=async()=>{if(!ST.acc)return toast('請先查詢民意代表');const raw=clean($('#mCty').value);if(raw&&!priCounties().length)return warn('請輸入完整縣市名稱，例如「臺北市」，多個縣市用頓號分隔');
   const ids=cy.nodes('[kind="person"]').filter(n=>ST.match.has(n.data('pk'))).map(n=>n.id());snapshot();
   for(const id of ids){const n=cy.getElementById(id);const m=ST.match.get(n.data('pk'));m.rows.forEach(r=>{if(r.state==='auto')r.state='pend'})}
   ST.match.forEach((m,k)=>ST.match.set(k,{...m,st:'err'}));await runMatches(ids);toast('已依新的比對縣市重新比對')};
 $('#autoPcc').addEventListener('change',()=>{if(optv('autoPcc'))queuePcc()});
-$('#clrCache').onclick=()=>{CTYC={};LS.set('cty',{});cacheInfo();toast('已清除縣市暫存')};
+$('#clrCache').onclick=()=>{CTYC={};LS.set('cty',{});idbClear();cacheInfo();toast('已清除縣市暫存與本機公司登記資料（下次開啟會重新下載）')};
 
 /* ---------------------------------------------------------------------
    工具列、縮放、全螢幕、圖上搜尋
@@ -2507,7 +2583,7 @@ $$('#tabs button').forEach(b=>b.onclick=()=>{userTab=false;tab(b.dataset.t)});
     const up=()=>{el.classList.remove('drag');A.classList.remove('dragging');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);rs()};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)});
   drag(L,'l');drag(R,'r');L.ondblclick=()=>{A.style.removeProperty('--lwu');rs()};R.ondblclick=()=>{A.style.removeProperty('--rwu');rs()}})();
 setInterval(()=>{const d=new Date();$('#clock').textContent=`${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`},1000);
-const BZ={was:false,t:0};setInterval(()=>{const parts=['#prog','#mtProg','#pccProg'].map(s=>($(s).textContent||'').trim()).filter(Boolean);const on=busyFlag||parts.length>0,el=$('#busy');
+const BZ={was:false,t:0};setInterval(()=>{const parts=['#prog','#dirProg','#mtProg','#pccProg'].map(s=>($(s).textContent||'').trim()).filter(Boolean);const on=busyFlag||parts.length>0,el=$('#busy');
   if(on){el.className='busy on';$('#busyT').textContent=busyFlag?'查詢中，請稍候…':'背景查詢中…';$('#busyD').innerHTML=parts.map(x=>`<span>${esc(x)}</span>`).join('');BZ.was=true}
   else if(BZ.was){BZ.was=false;el.className='busy on done';$('#busyT').textContent='查詢完成';$('#busyD').innerHTML=`<span>${esc(nowStr())}</span>`;clearTimeout(BZ.t);BZ.t=setTimeout(()=>{if(!BZ.was)el.className='busy'},3000)}},300);
 
@@ -2515,11 +2591,11 @@ const BZ={was:false,t:0};setInterval(()=>{const parts=['#prog','#mtProg','#pccPr
    啟動
    --------------------------------------------------------------------- */
 (async function boot(){
+  await sleep(0); // 等全部程式碼宣告完成
   const vp=`★ v${VERSION} <small>｜${BUILD}</small>`;$('#vPill').innerHTML=vp;$('#footVer').innerHTML=`民意代表政治獻金關聯平台<em>v${VERSION}</em>`;
   const step=(p,m)=>{$('#bootBar').style.width=p+'%';$('#bootMsg').textContent=m};
   try{
     if(typeof cytoscape!=='function'){step(2,'載入繪圖元件…');await loadLib('https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js').catch(()=>{throw new Error('繪圖元件（cytoscape）載入失敗，請確認可連線至 cdnjs.cloudflare.com')})}
-    await loadDir(step);$('#dirInfo').textContent=DIR.info;$('#dDir').className='dot ok';
     cy=cytoscape({container:$('#cy'),wheelSensitivity:.55,minZoom:.03,maxZoom:6,boxSelectionEnabled:true,style:STYLE,pixelRatio:'auto'});window.cy=cy;
     bindCy();bindTools();bindExtra();initFilters();cacheInfo();const sp=LS.get('spacing');if(sp)$('#spacing').value=sp;
     $('#srcLine').textContent=`公司登記 115/12/03（內建）｜獻金名冊 ${RO.snap}`;
@@ -2527,7 +2603,12 @@ const BZ={was:false,t:0};setInterval(()=>{const parts=['#prog','#mtProg','#pccPr
     const ex=['ly','mc'].map(c=>ACCS.filter(a=>a.cat===c).sort((a,b)=>b.yr-a.yr||b.fil.length-a.fil.length)[0]).filter(Boolean);
     $('#exChips').insertAdjacentHTML('afterbegin',ex.map(a=>`<button data-ex="${esc(a.key)}">範例：${esc(a.name)}（${esc(a.el.replace(/選舉$/,''))}）</button>`).join(''));
     $$('#exChips [data-ex]').forEach(b=>b.onclick=()=>loadRepByKey(b.dataset.ex));
-    onSearch();step(100,'完成');setTimeout(()=>$('#boot').style.display='none',250);
+    onSearch();$('#boot').style.display='none';
+    // 公司登記資料：背景載入，畫面先可用
+    $('#dDir').className='dot idle';
+    const dstep=(p,m)=>{$('#dirProg').textContent=`公司登記資料 ${Math.round(p)}%｜${m}`};
+    DIR_P=loadDir(dstep).then(()=>{$('#dirProg').textContent='';$('#dirInfo').textContent=DIR.info+(DIR.fromCache?'（由本機暫存讀取）':'');$('#dDir').className='dot ok';if(MODE.m==='biz')onSearch();toast(DIR.fromCache?'公司登記資料已就緒（本機暫存）':'公司登記資料已就緒，已存到本機，下次開啟免下載')})
+      .catch(e=>{console.error(e);$('#dirProg').textContent='';$('#dDir').className='dot err';warn('公司登記資料載入失敗：'+e.message)});
   }catch(e){console.error(e);$('#bootErr').textContent='啟動失敗：'+e.message}
 })();
 
@@ -2682,7 +2763,7 @@ const tlRender=()=>{const c=$('#tabs button.on');if(c&&c.dataset.t==='tl')render
 
 /* ---------- 分析存檔（.cgraph） ---------- */
 const SESS_MAGIC='CGRAPH1',SESS_APP='民意代表政治獻金關聯平台';
-const SET_IDS=['topIn','minIn','pctOut','sBiz','sInd','sOrg','sCl','sPay','sSal','topSal','mAuto','mCty','mCap','mPages','mSkip','cOn','clEdge','cWin','cMin','cAmt','autoPcc','pccMax','gOn','gDir','gRep','gCorp','gK','layout','spacing','cSim','cTol','cAddr'];
+const SET_IDS=['topIn','minIn','pctOut','sBiz','sInd','sOrg','sCl','sPay','sSal','topSal','mAuto','mCty','mCap','mPages','mSkip','cOn','clEdge','cWin','cMin','cAmt','autoPcc','pccMax','gOn','gDir','gRep','gCorp','gK','layout','spacing','cSim','cTol','cAddr','cCapR','cAutoTr','mSA','mSAp','mSAcap','pccScope'];
 const sessRep=(k,v)=>v instanceof Set?{__set:[...v]}:v instanceof Map?{__map:[...v]}:v;
 const sessRev=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?(Array.isArray(v.__set)?new Set(v.__set):Array.isArray(v.__map)?new Map(v.__map):v):v;
 async function gzBytes(str){return new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())}
@@ -2731,7 +2812,7 @@ function sessSaveDlg(){$('#mSess').classList.remove('open');if(!cy.nodes().lengt
     d.querySelector('#sGo').onclick=async()=>{const pw=d.querySelector('#sPw').value,pw2=d.querySelector('#sPw2').value;if(pw!==pw2)return dErr(d,'兩次輸入的密碼不一致');
       try{const u8=await sessEncode(sessState(),pw);const nm=(d.querySelector('#sName').value.trim()||'分析檔').replace(/[\\/:*?"<>|]/g,'')+'.cgraph';
         download(new Blob([u8],{type:'application/octet-stream'}),nm);dlgClose();toast(`已儲存分析檔（${(u8.length/1024).toFixed(0)} KB${pw?'，已加密':''}）`)}catch(e){dErr(d,'存檔失敗：'+e.message)}}})}
-async function sessOpenFile(f){const u8=new Uint8Array(await f.arrayBuffer());const k=sessKind(u8);if(!k)return warn('無法開啟：不是本系統的分析存檔（.cgraph）');
+async function sessOpenFile(f){if(!await needDir()){busy(false);return warn('公司登記資料尚未載入')}busy(false);const u8=new Uint8Array(await f.arrayBuffer());const k=sessKind(u8);if(!k)return warn('無法開啟：不是本系統的分析存檔（.cgraph）');
   const go=async pw=>{try{const st=await sessDecode(u8,pw);
       dlgOpen(`<h3>開啟分析檔</h3><table class="dkv"><tr><th>查詢對象</th><td>${esc(st.case||'')}</td></tr><tr><th>資料擷取日期</th><td>${esc(st.qdate||'未記錄')}</td></tr><tr><th>存檔時間</th><td>${esc(st.saved||'')}</td></tr><tr><th>存檔版本</th><td>v${esc(st.version||'')}</td></tr><tr><th>內容</th><td>${st.elements.filter(e=>e.data.kind==='company').length} 家公司、${st.elements.filter(e=>e.data.kind==='person').length} 位個人；自訂連線 ${st.elements.filter(e=>e.data.kind==='usr').length} 條；自訂大事記 ${(st.tlx&&st.tlx.ev||[]).length} 筆</td></tr></table>
         <div class="dnote">開啟後會<b>取代目前的圖</b>（可按「復原」還原），各項設定也會改成存檔時的設定。資料是擷取當時的內容，可能已經變更；要更新請重新查詢該民意代表。所得資訊都要進行確認，不是判斷。</div>
@@ -2793,7 +2874,7 @@ async function traceCluster(c,quiet){
       if(d.kind==='biz'){if(d.ban&&coIdx(+d.ban)>=0||String(d.ban).startsWith('N'))row.comps.push({ban:d.ban,cname:d.name,title:'（捐贈企業本身）',rep:'',county:d.county,zone:'self'});continue}
       const rows=companiesOfName(d.name);if(!rows.length)continue;if(rows.length>skip){row.common=true;row.total0=rows.length;continue}
       if(doAddr){$('#mtProg').textContent=`集團追查 #${c.no}：查 ${d.name} 的公司地址…`;await countiesFor(d.name,rows.map(r=>r.ban),pages)}
-      rows.forEach(r=>{const cc=CTYC[r.ban];r.county=cc&&cc!=='?'?cc:'';r.zone=!r.county||!d.county?'unk':r.county===d.county?'same':'oth'});
+      rows.forEach(r=>{const cc=CTYC[r.ban];r.county=cc&&cc!=='?'?cc:'';const pc=priCounties();r.zone=!r.county||(!d.county&&!pc.length)?'unk':(r.county===d.county||pc.includes(r.county))?'same':'oth'});
       rows.sort((a,b)=>({same:0,unk:1,oth:2}[a.zone]-{same:0,unk:1,oth:2}[b.zone])||TRANK(a.title)-TRANK(b.title));row.comps=rows}
     $('#mtProg').textContent=`集團追查 #${c.no}：推估企業集團…`;await sleep(10);
     // 只用「同縣市」「縣市不明」與捐贈企業本身推估集團；他縣市同名者僅列出不納入
@@ -2811,6 +2892,8 @@ async function traceCluster(c,quiet){
     o.N=N;o.tol=tol;o.st='ok'}
   catch(e){o.st='err';o.err=e.message;console.error(e)}
   $('#mtProg').textContent='';rerenderCl();if(!quiet)toast(`集中捐獻 #${c.no} 追查完成：推估集團 ${o.groups.length} 個、待查證 ${o.similar.length} 位`);return o}
+async function traceAuto(){if(!optv('cAutoTr')||!ST.acc)return;const L=ST.clusters.filter(c=>c.rule==='cap');for(const c of L){if(!TRACE.has(c.no))await traceCluster(c,true)}
+  if(L.length){const ng=traceGroupsAll().length;toast(`上限群聚 ${L.length} 群已自動追查企業集團（推估 ${ng} 個）`)}}
 async function traceAll(){const L=ST.clusters.filter(c=>clRule==='all'||c.rule===clRule);if(!L.length)return toast('沒有集中捐獻群');let i=0;
   for(const c of L){i++;$('#mtProg').textContent=`集團追查 ${i}/${L.length}`;if(!TRACE.has(c.no)||TRACE.get(c.no).st==='err')await traceCluster(c,true)}
   $('#mtProg').textContent='';toast(`已追查 ${L.length} 個集中捐獻群`);clView='grp';rerenderCl()}
